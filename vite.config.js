@@ -10,6 +10,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: resolve(__dirname, 'index.html'),
+                loreframe: resolve(__dirname, 'loreframe.html'),
                 familyCommandCenter: resolve(__dirname, 'family-command-center.html'),
                 otherTalents: resolve(__dirname, 'other-talents.html'),
             },

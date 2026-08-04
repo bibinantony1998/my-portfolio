@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Loreframe | Built by Bibin Antony</title>
+  <meta
+    content="Loreframe - An autonomous, multi-agent AI documentary video generator developed by Bibin Antony using LangGraph, Next.js, Node.js, BullMQ, Kokoro TTS, ComfyUI, and FFmpeg."
+    name="description">
+  <meta
+    content="Bibin Antony, Bibin Antony Projects, Loreframe, LangGraph, AI Video Generator, Multi-Agent System, Next.js, Node.js, BullMQ, ComfyUI, Kokoro TTS, Developer Portfolio"
+    name="keywords">
+  <link rel="canonical" href="https://bibinantony1998.github.io/my-portfolio/loreframe.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bibinantony1998.github.io/my-portfolio/loreframe.html">
+  <meta property="og:title" content="Loreframe | Built by Bibin Antony">
+  <meta property="og:description"
+    content="Loreframe - Autonomous Multi-Agent AI Documentary Video Generator. Transform a single text prompt into a full-length, synchronized historical documentary video.">
+  <meta property="og:image" content="https://bibinantony1998.github.io/my-portfolio/assets/img/me_bg.jpeg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://bibinantony1998.github.io/my-portfolio/loreframe.html">
+  <meta property="twitter:title" content="Loreframe | Built by Bibin Antony">
+  <meta property="twitter:description"
+    content="Loreframe - Autonomous Multi-Agent AI Documentary Video Generator. Transform a single text prompt into a full-length, synchronized historical documentary video.">
+  <meta property="twitter:image" content="https://bibinantony1998.github.io/my-portfolio/assets/img/me_bg.jpeg">
+
+  <!-- Favicons -->
+  <link href="assets/img/me_bg.jpeg" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    /* Portfolio Color Alignment */
+    :root {
+      --primary-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #4338ca 100%);
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.5);
+      --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+      --accent-primary: #4f46e5;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    /* Enhanced Hero Section */
+    .hero-single {
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 100px;
+      padding-bottom: 60px;
+      position: relative;
+      background: var(--primary-gradient);
+      overflow: visible;
+    }
+
+    .hero-single::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.15), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+    }
+
+    .hero-description {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.9) !important;
+      max-width: 750px;
+      margin: 1rem auto 0 auto;
+      line-height: 1.6;
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+
+    /* Stat Cards in Hero */
+    .stat-card-hero {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card-hero:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .stat-card-hero .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-card-hero .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.75);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    /* Polished Main Cards (Aligned to Portfolio) */
+    .section-pad {
+      padding: 70px 0;
+    }
+
+    .glass-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .glass-card h3 {
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .glass-card h4 {
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* Feature Item Styling */
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .feature-item:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      background: #e0e7ff;
+      color: #4f46e5;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .feature-text strong {
+      display: block;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+
+    .feature-text {
+      color: #64748b;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Pipeline Step Box */
+    .pipeline-step-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .pipeline-step-card:hover {
+      background: #ffffff;
+      border-color: #6366f1;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .pipeline-step-card .step-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #4f46e5;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Code Blocks */
+    .code-block-styled {
+      background: #0f172a;
+      color: #38bdf8;
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+    }
+
+    .breadcrumb {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      display: inline-flex;
+      margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb-item a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .breadcrumb-item.active {
+      color: white;
+      font-weight: 600;
+    }
+
+    .breadcrumb-item+.breadcrumb-item::before {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    @media (min-width: 992px) {
+      .col-lg-2-4 {
+        flex: 0 0 auto;
+        width: 20%;
+      }
+    }
+  </style>
+</head>
+
+<body class="dark-theme">
+
+  <!-- ======= Header / Navigation ======= -->
+  <nav id="header" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">BIBIN.DEV</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+        <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbar">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#blog">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav><!-- End Header -->
+
+  <!-- Enhanced Hero -->
+  <div class="hero hero-single">
+    <div class="hero-content container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Case Study</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title" data-aos="fade-up">Loreframe 🎬</h1>
+      <p class="lead hero-description" data-aos="fade-up" data-aos-delay="100">
+        An autonomous, multi-agent AI video generation platform that turns a single prompt about a historic event into a full-length, synchronized documentary video.
+      </p>
+
+      <div class="row g-3 justify-content-center mt-4 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-6 col-md-3">
+          <div class="stat-card-hero">
+            <div class="stat-number">5</div>
+            <div class="stat-label">AI Agents (LangGraph)</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card-hero">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Local AI Native</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card-hero">
+            <div class="stat-number">16:9 HD</div>
+            <div class="stat-label">ComfyUI Rendering</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card-hero">
+            <div class="stat-number">FFmpeg</div>
+            <div class="stat-label">Video Assembly</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ======= Portfolio Details Section ======= -->
+    <section id="portfolio-details" class="portfolio-details section-pad">
+      <div class="container">
+
+        <!-- Executive Overview -->
+        <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <h3 class="mb-3">The Vision & Architecture</h3>
+              <p style="font-size: 1.05rem; line-height: 1.6; color: #475569;">
+                Creating historical documentary videos traditionally requires hours of chronological research, script writing, professional voiceover recording, visual asset curation, and precise video-audio timing synchronization in non-linear editing software.
+              </p>
+              <p style="color: #64748b; line-height: 1.6;">
+                <strong>Loreframe</strong> automates this entire production pipeline from end to end. Given a simple natural language prompt (e.g. <em>"The Fall of Constantinople in 1453"</em> or <em>"The Apollo 11 Moon Landing"</em>), Loreframe orchestrates a graph of specialized AI agents that collaborate to research, write, synthesize voice narration, generate styled visual art scenes, and assemble a broadcast-ready <strong>MP4 documentary video</strong>.
+              </p>
+            </div>
+            <div class="col-lg-5">
+              <div class="p-4 rounded-4 border border-primary border-opacity-25" style="background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);">
+                <h5 class="fw-bold text-primary mb-3"><i class="bi bi-stars me-2"></i>Core System Architecture</h5>
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-2 text-secondary small" style="line-height: 1.5;">
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                    <div><strong>One-Prompt Generation:</strong> Converts simple text input directly into an MP4 documentary.</div>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                    <div><strong>Local & Offline Privacy:</strong> Driven by Ollama, Kokoro TTS, and ComfyUI.</div>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                    <div><strong>Resilient Fallback Engines:</strong> Zero-failure fallback to Sharp vector posters & PCM audio buffers.</div>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                    <div><strong>Real-Time Telemetry:</strong> WebSockets status stream into Next.js 19 Studio UI.</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Agent Orchestration Flow -->
+        <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
+          <div class="text-center mb-4">
+            <h3 class="mb-2">Autonomous Multi-Agent Pipeline</h3>
+            <p class="text-muted">LangGraph state machine orchestrating 5 continuous execution nodes.</p>
+          </div>
+
+          <div class="row g-3">
+            <!-- Step 1 -->
+            <div class="col-md-4 col-lg-2-4">
+              <div class="pipeline-step-card h-100">
+                <div class="step-num">Agent 01</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-search me-1 text-primary"></i> Director / Research</h6>
+                <p class="small text-muted mb-0">Deconstructs the historical topic, builds chronological context, and structures multi-chapter timeline schemas.</p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-md-4 col-lg-2-4">
+              <div class="pipeline-step-card h-100">
+                <div class="step-num">Agent 02</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-pencil-square me-1 text-warning"></i> ScriptWriter</h6>
+                <p class="small text-muted mb-0">Generates narrator voiceover scripts and detailed scene prompts using local LLMs (Ollama / Gemini).</p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-md-4 col-lg-2-4">
+              <div class="pipeline-step-card h-100">
+                <div class="step-num">Agent 03</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-mic-fill me-1 text-danger"></i> TTS Voiceover</h6>
+                <p class="small text-muted mb-0">Synthesizes audio narration WAV/MP3 files via Kokoro TTS with exact time duration tracking.</p>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-md-4 col-lg-2-4">
+              <div class="pipeline-step-card h-100">
+                <div class="step-num">Agent 04</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-image-fill me-1 text-success"></i> ImageGenerator</h6>
+                <p class="small text-muted mb-0">Renders 16:9 historical scene visuals using ComfyUI (SD 1.5/SDXL + LoRAs) or dynamic Sharp vector posters.</p>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="col-md-4 col-lg-2-4">
+              <div class="pipeline-step-card h-100">
+                <div class="step-num">Agent 05</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-film me-1 text-primary"></i> Video Assembler</h6>
+                <p class="small text-muted mb-0">FFmpeg static engine handles audio-visual synchronization, motion panning/zooming, and MP4 video rendering.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Features & Engineering Highlights -->
+        <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
+          <h3 class="mb-4">Engineering & Resilience Highlights</h3>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="feature-item h-100">
+                <div class="feature-icon"><i class="bi bi-cpu-fill"></i></div>
+                <div class="feature-text">
+                  <strong>Local-First AI with Cloud Fallbacks</strong>
+                  Runs completely offline via Ollama (Llama 3.1 8B), Kokoro TTS (FastAPI Docker), and ComfyUI. Includes automatic cloud fallbacks to Google Gemini API.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="feature-item h-100">
+                <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="feature-text">
+                  <strong>Zero-Failure Render Pipeline</strong>
+                  If ComfyUI hits GPU memory limits, dynamic 16:9 vector posters are created via Sharp. Silent PCM tone buffers handle TTS restarts so timing sync never breaks.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="feature-item h-100">
+                <div class="feature-icon"><i class="bi bi-layers-fill"></i></div>
+                <div class="feature-text">
+                  <strong>Asynchronous Task Queue (BullMQ + Redis)</strong>
+                  Video rendering requests are queued using BullMQ over Redis. Segment state updates, job logs, and database sync (Prisma + SQLite) run asynchronously.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="feature-item h-100">
+                <div class="feature-icon"><i class="bi bi-activity"></i></div>
+                <div class="feature-text">
+                  <strong>Real-Time Studio Control UI (Loreframe-ui)</strong>
+                  Next.js 19 studio interface featuring dynamic split-screen layout resizer, WebSockets status telemetry, live progress steps, and video playback.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack & Quick Setup -->
+        <div class="row g-4 mb-5">
+          <div class="col-lg-6">
+            <div class="glass-card p-4 h-100" data-aos="fade-up">
+              <h3 class="mb-3"><i class="bi bi-code-slash text-primary me-2"></i>Technology Stack</h3>
+              <div class="d-flex flex-wrap gap-2 mt-3 mb-4">
+                <span class="badge bg-light text-dark border p-2">LangGraph</span>
+                <span class="badge bg-light text-dark border p-2">Next.js 19</span>
+                <span class="badge bg-light text-dark border p-2">Node.js</span>
+                <span class="badge bg-light text-dark border p-2">TypeScript</span>
+                <span class="badge bg-light text-dark border p-2">BullMQ / Redis</span>
+                <span class="badge bg-light text-dark border p-2">Prisma / SQLite</span>
+                <span class="badge bg-light text-dark border p-2">Kokoro TTS</span>
+                <span class="badge bg-light text-dark border p-2">ComfyUI</span>
+                <span class="badge bg-light text-dark border p-2">FFmpeg</span>
+                <span class="badge bg-light text-dark border p-2">Sharp</span>
+                <span class="badge bg-light text-dark border p-2">WebSockets</span>
+              </div>
+              <p class="text-muted small mb-0">
+                Architected with clean decoupling across agent nodes, resilient queue workers, and real-time state synchronization.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="glass-card p-4 h-100" data-aos="fade-up">
+              <h3 class="mb-3"><i class="bi bi-terminal text-primary me-2"></i>Quick Setup Commands</h3>
+              <div class="code-block-styled">
+                <pre class="mb-0"><code># 1. Clone & Start Server
+git clone https://github.com/bibinantony1998/Loreframe-server.git
+cd Loreframe-server
+npm install && npm run db:push && npm run dev
+
+# 2. Clone & Start UI
+git clone https://github.com/bibinantony1998/Loreframe-ui.git
+cd Loreframe-ui
+npm install && npm run dev</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Links Call to Action -->
+        <div class="glass-card p-4 p-md-5 text-center" data-aos="fade-up">
+          <h3 class="mb-3">Explore Loreframe Repositories</h3>
+          <p class="text-muted max-w-xl mx-auto mb-4" style="max-width: 650px;">
+            Loreframe is completely open source. Check out the backend agent orchestration server and the Next.js studio control interface on GitHub.
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="https://github.com/bibinantony1998/Loreframe-server" target="_blank"
+              class="btn btn-primary btn-lg rounded-pill px-4">
+              <i class="bi bi-github me-2"></i> Loreframe Server Repository
+            </a>
+            <a href="https://github.com/bibinantony1998/Loreframe-ui" target="_blank"
+              class="btn btn-outline-dark btn-lg rounded-pill px-4">
+              <i class="bi bi-github me-2"></i> Loreframe UI Repository
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Portfolio Details Section -->
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="copyright-box">
+            <p class="copyright">&copy; Copyright <strong>Bibin Antony</strong>. All Rights Reserved</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/typed.js/typed.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+
+  <!-- AOS Animation Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

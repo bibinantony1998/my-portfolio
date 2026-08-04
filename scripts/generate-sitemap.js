@@ -13,6 +13,7 @@ const EXCLUDE_FILES = [
 // Pages that should be prioritized
 const PRIORITY_PAGES = {
     'index.html': 1.0,
+    'loreframe.html': 0.8,
     'family-command-center.html': 0.8,
     'other-talents.html': 0.7
 };
