@@ -287,6 +287,58 @@
         width: 20%;
       }
     }
+
+    /* Mobile & Tablet Responsive Alignments */
+    @media (max-width: 991px) {
+      .hero-single {
+        min-height: auto;
+        padding-top: 130px;
+        padding-bottom: 50px;
+      }
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .hero-description {
+        font-size: 1.1rem;
+        padding: 0 10px !important;
+      }
+      .stat-card-hero {
+        padding: 1rem 0.5rem;
+      }
+      .stat-card-hero .stat-number {
+        font-size: 1.65rem;
+      }
+      .stat-card-hero .stat-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.2px;
+      }
+      .section-pad {
+        padding: 40px 0;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-single {
+        padding-top: 110px;
+        padding-bottom: 35px;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+      .hero-description {
+        font-size: 1rem;
+      }
+      .stat-card-hero {
+        padding: 0.85rem 0.35rem;
+      }
+      .stat-card-hero .stat-number {
+        font-size: 1.35rem;
+      }
+      .stat-card-hero .stat-label {
+        font-size: 0.68rem;
+        letter-spacing: 0px;
+      }
+    }
   </style>
 </head>
 
@@ -324,27 +376,27 @@
         An autonomous, multi-agent AI video generation platform that turns a single prompt about a historic event into a full-length, synchronized documentary video.
       </p>
 
-      <div class="row g-3 justify-content-center mt-4 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="150">
-        <div class="col-6 col-md-3">
-          <div class="stat-card-hero">
+      <div class="row g-2 g-md-3 justify-content-center mt-4 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-6 col-md-3 d-flex">
+          <div class="stat-card-hero w-100 d-flex flex-column justify-content-center">
             <div class="stat-number">5</div>
             <div class="stat-label">AI Agents (LangGraph)</div>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-card-hero">
+        <div class="col-6 col-md-3 d-flex">
+          <div class="stat-card-hero w-100 d-flex flex-column justify-content-center">
             <div class="stat-number">100%</div>
             <div class="stat-label">Local AI Native</div>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-card-hero">
+        <div class="col-6 col-md-3 d-flex">
+          <div class="stat-card-hero w-100 d-flex flex-column justify-content-center">
             <div class="stat-number">16:9 HD</div>
             <div class="stat-label">ComfyUI Rendering</div>
           </div>
         </div>
-        <div class="col-6 col-md-3">
-          <div class="stat-card-hero">
+        <div class="col-6 col-md-3 d-flex">
+          <div class="stat-card-hero w-100 d-flex flex-column justify-content-center">
             <div class="stat-number">FFmpeg</div>
             <div class="stat-label">Video Assembly</div>
           </div>
@@ -406,17 +458,17 @@
 
           <div class="row g-3">
             <!-- Step 1 -->
-            <div class="col-md-4 col-lg-2-4">
-              <div class="pipeline-step-card h-100">
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
                 <div class="step-num">Agent 01</div>
                 <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-search me-1 text-primary"></i> Director / Research</h6>
-                <p class="small text-muted mb-0">Deconstructs the historical topic, builds chronological context, and structures multi-chapter timeline schemas.</p>
+                <p class="small text-muted mb-0">Deconstructs historical topics, builds chronological context, and structures multi-chapter timeline schemas.</p>
               </div>
             </div>
 
             <!-- Step 2 -->
-            <div class="col-md-4 col-lg-2-4">
-              <div class="pipeline-step-card h-100">
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
                 <div class="step-num">Agent 02</div>
                 <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-pencil-square me-1 text-warning"></i> ScriptWriter</h6>
                 <p class="small text-muted mb-0">Generates narrator voiceover scripts and detailed scene prompts using local LLMs (Ollama / Gemini).</p>
@@ -424,8 +476,8 @@
             </div>
 
             <!-- Step 3 -->
-            <div class="col-md-4 col-lg-2-4">
-              <div class="pipeline-step-card h-100">
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
                 <div class="step-num">Agent 03</div>
                 <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-mic-fill me-1 text-danger"></i> TTS Voiceover</h6>
                 <p class="small text-muted mb-0">Synthesizes audio narration WAV/MP3 files via Kokoro TTS with exact time duration tracking.</p>
@@ -433,8 +485,8 @@
             </div>
 
             <!-- Step 4 -->
-            <div class="col-md-4 col-lg-2-4">
-              <div class="pipeline-step-card h-100">
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
                 <div class="step-num">Agent 04</div>
                 <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-image-fill me-1 text-success"></i> ImageGenerator</h6>
                 <p class="small text-muted mb-0">Renders 16:9 historical scene visuals using ComfyUI (SD 1.5/SDXL + LoRAs) or dynamic Sharp vector posters.</p>
@@ -442,8 +494,8 @@
             </div>
 
             <!-- Step 5 -->
-            <div class="col-md-4 col-lg-2-4">
-              <div class="pipeline-step-card h-100">
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
                 <div class="step-num">Agent 05</div>
                 <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-film me-1 text-primary"></i> Video Assembler</h6>
                 <p class="small text-muted mb-0">FFmpeg static engine handles audio-visual synchronization, motion panning/zooming, and MP4 video rendering.</p>
