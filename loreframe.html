@@ -543,7 +543,7 @@
               <div class="feature-item h-100">
                 <div class="feature-icon"><i class="bi bi-activity"></i></div>
                 <div class="feature-text">
-                  <strong>Real-Time Studio Control UI (Loreframe-ui)</strong>
+                  <strong>Real-Time Studio Control UI</strong>
                   Next.js 19 studio interface featuring dynamic split-screen layout resizer, WebSockets status telemetry, live progress steps, and video playback.
                 </div>
               </div>
@@ -579,15 +579,13 @@
             <div class="glass-card p-4 h-100" data-aos="fade-up">
               <h3 class="mb-3"><i class="bi bi-terminal text-primary me-2"></i>Quick Setup Commands</h3>
               <div class="code-block-styled">
-                <pre class="mb-0"><code># 1. Clone & Start Server
-git clone https://github.com/bibinantony1998/Loreframe-server.git
-cd Loreframe-server
-npm install && npm run db:push && npm run dev
+                <pre class="mb-0"><code># Clone & Start Loreframe
+git clone https://github.com/bibinantony1998/Loreframe.git
+cd Loreframe
+npm install && npm start
 
-# 2. Clone & Start UI
-git clone https://github.com/bibinantony1998/Loreframe-ui.git
-cd Loreframe-ui
-npm install && npm run dev</code></pre>
+# Note: npm start will launch the UI, Server, Kokoro TTS, and ComfyUI.
+# You will only need to install Ollama and a model manually.</code></pre>
               </div>
             </div>
           </div>
@@ -595,18 +593,14 @@ npm install && npm run dev</code></pre>
 
         <!-- Project Links Call to Action -->
         <div class="glass-card p-4 p-md-5 text-center" data-aos="fade-up">
-          <h3 class="mb-3">Explore Loreframe Repositories</h3>
+          <h3 class="mb-3">Explore the Loreframe Repository</h3>
           <p class="text-muted max-w-xl mx-auto mb-4" style="max-width: 650px;">
-            Loreframe is completely open source. Check out the backend agent orchestration server and the Next.js studio control interface on GitHub.
+            Loreframe is completely open source. Check out the unified repository containing the backend agent orchestration server and the Next.js studio control interface on GitHub.
           </p>
           <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="https://github.com/bibinantony1998/Loreframe-server" target="_blank"
+            <a href="https://github.com/bibinantony1998/Loreframe" target="_blank"
               class="btn btn-primary btn-lg rounded-pill px-4">
-              <i class="bi bi-github me-2"></i> Loreframe Server Repository
-            </a>
-            <a href="https://github.com/bibinantony1998/Loreframe-ui" target="_blank"
-              class="btn btn-outline-dark btn-lg rounded-pill px-4">
-              <i class="bi bi-github me-2"></i> Loreframe UI Repository
+              <i class="bi bi-github me-2"></i> Loreframe Repository
             </a>
           </div>
         </div>
