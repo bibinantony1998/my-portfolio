@@ -579,13 +579,19 @@
             <div class="glass-card p-4 h-100" data-aos="fade-up">
               <h3 class="mb-3"><i class="bi bi-terminal text-primary me-2"></i>Quick Setup Commands</h3>
               <div class="code-block-styled">
-                <pre class="mb-0"><code># Clone & Start Loreframe
+                <pre class="mb-0"><code># 1. Install Ollama & Pull Model
+# Download Ollama from https://ollama.com/
+ollama pull llama3.1:8b
+
+# 2. Clone & Start Loreframe
 git clone https://github.com/bibinantony1998/Loreframe.git
 cd Loreframe
-npm install && npm start
+cp .env.example .env
+npm start
 
-# Note: npm start will launch the UI, Server, Kokoro TTS, and ComfyUI.
-# You will only need to install Ollama and a model manually.</code></pre>
+# Note: npm start installs all dependencies, sets up the database, 
+# and launches the UI, Server, Kokoro TTS, and ComfyUI all at once.
+# You can update the LLM model name in the generated .env file.</code></pre>
               </div>
             </div>
           </div>
