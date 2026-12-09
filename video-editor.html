@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Video Edit Pro (v3.0) Case Study | Built by Bibin Antony</title>
+  <meta
+    content="Case Study: Video Edit Pro v3.0 — 100% offline browser-based Director's Cut Multi-Track Timeline Studio, Quick Crop/Redact, FFmpeg Audio Extractor, Whisper AI Transcription, and Kokoro & MMS Neural Voice Studio built by Bibin Antony."
+    name="description">
+  <meta
+    content="Bibin Antony, Video Edit Pro, Case Study, Offline Video Editor, FFmpeg.wasm, Transformers.js, Whisper AI, Kokoro TTS, Multi-Track Timeline Studio, Client-Side Video Editor, Developer Portfolio"
+    name="keywords">
+  <link rel="canonical" href="https://bibinantony1998.github.io/my-portfolio/video-editor.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bibinantony1998.github.io/my-portfolio/video-editor.html">
+  <meta property="og:title" content="Video Edit Pro (v3.0) Case Study | Built by Bibin Antony">
+  <meta property="og:description"
+    content="How Video Edit Pro v3.0 brings multi-track timeline editing, FFmpeg audio extraction, 20+ language Whisper AI transcription, and offline neural dubbing into a zero-upload browser app.">
+  <meta property="og:image" content="https://bibinantony1998.github.io/my-portfolio/assets/img/me_bg.jpeg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://bibinantony1998.github.io/my-portfolio/video-editor.html">
+  <meta property="twitter:title" content="Video Edit Pro (v3.0) Case Study | Built by Bibin Antony">
+  <meta property="twitter:description"
+    content="How Video Edit Pro v3.0 brings multi-track timeline editing, FFmpeg audio extraction, 20+ language Whisper AI transcription, and offline neural dubbing into a zero-upload browser app.">
+  <meta property="twitter:image" content="https://bibinantony1998.github.io/my-portfolio/assets/img/me_bg.jpeg">
+
+  <!-- Favicons -->
+  <link href="assets/img/me_bg.jpeg" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0ea5e9 100%);
+      --shadow-lg: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    .hero-single {
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 100px;
+      padding-bottom: 60px;
+      position: relative;
+      background: var(--primary-gradient);
+      overflow: visible;
+    }
+
+    .hero-single::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.16), transparent 42%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .hero-title {
+      font-size: 3.4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      color: #ffffff;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.92) !important;
+      max-width: 760px;
+      margin: 1rem auto 0 auto;
+      line-height: 1.6;
+      background: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+
+    .stat-card-hero {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card-hero:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .stat-card-hero .stat-number {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-card-hero .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .section-pad {
+      padding: 70px 0;
+    }
+
+    .glass-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .glass-card h3 {
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .feature-item:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      background: #e0f2fe;
+      color: #0284c7;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      font-size: 1.25rem;
+    }
+
+    .feature-text strong {
+      display: block;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+
+    .feature-text {
+      color: #64748b;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .pipeline-step-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .pipeline-step-card:hover {
+      background: #ffffff;
+      border-color: #0ea5e9;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.14);
+      transform: translateY(-3px);
+    }
+
+    .pipeline-step-card .step-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .workspace-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .workspace-card:hover {
+      background: #ffffff;
+      border-color: #0ea5e9;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.14);
+      transform: translateY(-3px);
+    }
+
+    .workspace-card .ws-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .code-block-styled {
+      background: #0f172a;
+      color: #7dd3fc;
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+    }
+
+    .breadcrumb {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      display: inline-flex;
+      margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb-item a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .breadcrumb-item.active {
+      color: white;
+      font-weight: 600;
+    }
+
+    .breadcrumb-item+.breadcrumb-item::before {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    @media (min-width: 992px) {
+      .col-lg-2-4 {
+        flex: 0 0 auto;
+        width: 20%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-single {
+        min-height: 360px;
+        padding-top: 100px;
+        padding-bottom: 40px;
+      }
+      .hero-title {
+        font-size: 2.35rem;
+      }
+      .hero-description {
+        font-size: 1.05rem;
+      }
+      .section-pad {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="dark-theme">
+
+  <!-- ======= Header / Navigation ======= -->
+  <nav id="header" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">BIBIN.DEV</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+        <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbar">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#blog">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav><!-- End Header -->
+
+  <!-- Hero -->
+  <div class="hero hero-single">
+    <div class="hero-content container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Case Study</li>
+        </ol>
+      </nav>
+      <h1 class="hero-title" data-aos="fade-up">Video Edit Pro <span class="badge bg-white text-dark fs-6 align-middle ms-2">v3.0</span></h1>
+      <p class="lead hero-description" data-aos="fade-up" data-aos-delay="100">
+        How a single-clip browser utility evolved into a 3-workspace offline multimedia &amp; AI studio — featuring a Director&rsquo;s Cut multi-track timeline, Whisper AI transcription, and local neural dubbing with zero server uploads.
+      </p>
+
+      <div class="row g-2 g-md-3 justify-content-center mt-4 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-6 col-md-3 d-flex">
+          <div class="stat-card-hero w-100 d-flex flex-column justify-content-center">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Editing Workspaces</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 d-flex">
+          <div class="stat-card-hero w-100 d-flex flex-column justify-content-center">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Whisper Languages</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 d-flex">
+          <div class="stat-card-hero w-100 d-flex flex-column justify-content-center">
+            <div class="stat-number">28+</div>
+            <div class="stat-label">Kokoro &amp; MMS Voices</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 d-flex">
+          <div class="stat-card-hero w-100 d-flex flex-column justify-content-center">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Server Uploads</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section id="portfolio-details" class="portfolio-details section-pad">
+      <div class="container">
+
+        <!-- Problem & Evolution Case Study Overview -->
+        <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <h3 class="mb-3">The Problem &amp; Product Evolution (v1.0 &rarr; v3.0)</h3>
+              <p style="font-size: 1.05rem; line-height: 1.6; color: #475569;">
+                Most browser-based video editors force creators into an uncomfortable trade-off: upload sensitive footage to third-party servers, hit strict file-size caps, or pay to remove watermarks. Even simple tasks like redacting a private region, recording a synced voiceover, or generating subtitles usually require installing heavy desktop suites.
+              </p>
+              <p style="color: #64748b; line-height: 1.6;">
+                <strong>Video Edit Pro</strong> began as a lightweight crop &amp; multi-region trim utility powered by FFmpeg WASM. By <strong>v3.0</strong>, it grew into a complete three-workspace client-side creative suite: preserving the fast <strong>Quick Crop &amp; Trim</strong> tool while adding a <strong>Director&rsquo;s Cut Multi-Track Timeline Studio</strong> and an on-demand <strong>Audio &amp; AI Studio</strong> for offline transcription and neural dubbing.
+              </p>
+            </div>
+            <div class="col-lg-5">
+              <div class="p-4 rounded-4 border border-info border-opacity-25" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);">
+                <h5 class="fw-bold text-dark mb-3"><i class="bi bi-stars me-2 text-info"></i>v3.0 Case Study Milestones</h5>
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-2 text-secondary small" style="line-height: 1.5;">
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-info mt-1"></i>
+                    <div><strong>Director&rsquo;s Cut Timeline:</strong> Multi-track Video &amp; Audio pads, edge-drag trimming, empty gaps, freeze frames, and synced mic recording.</div>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-info mt-1"></i>
+                    <div><strong>Offline Audio Extractor:</strong> Strip MP3, WAV (44.1kHz &amp; 16kHz mono), or M4A/AAC with custom start/end trimming and loudness normalization.</div>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-info mt-1"></i>
+                    <div><strong>Whisper AI Transcription:</strong> Local speech-to-text &amp; translation in 20+ languages with <code>&para; Paragraphs</code> formatting and <code>.TXT</code>/<code>.SRT</code>/<code>.VTT</code> export.</div>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-info mt-1"></i>
+                    <div><strong>Offline Neural Voice &amp; Dubbing:</strong> Convert scripts or timed <code>.SRT</code>/<code>.VTT</code> cues into Kokoro or Meta MMS VITS speech and send straight to Timeline Studio.</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Workspaces -->
+        <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
+          <div class="text-center mb-4">
+            <h3 class="mb-2">Three Specialized Offline Workspaces</h3>
+            <p class="text-muted">Designed so quick edits stay instant while complex multi-track &amp; AI workflows remain clutter-free.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-4 d-flex">
+              <div class="workspace-card w-100 h-100">
+                <div class="ws-badge">Workspace 01 &bull; Director&rsquo;s Cut</div>
+                <h5 class="fw-bold text-dark mt-2 mb-3"><i class="bi bi-sliders2 me-2 text-info"></i>Timeline Studio</h5>
+                <p class="small text-muted mb-3">
+                  Full-width stage with interactive Video &amp; multi-lane Audio pads. Merge videos and images, drag either edge to trim with live timestamps, insert 2s empty gaps, freeze video frames or audio, and record synced voiceovers with <em>Pause Video Only</em> hold.
+                </p>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="badge bg-light text-dark border">16:9 / 9:16 / 1:1</span>
+                  <span class="badge bg-light text-dark border">CRF 18 / 23 / 28 MP4</span>
+                  <span class="badge bg-light text-dark border">MP3 Export</span>
+                  <span class="badge bg-light text-dark border">Undo / Redo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 d-flex">
+              <div class="workspace-card w-100 h-100">
+                <div class="ws-badge">Workspace 02 &bull; Original Mode</div>
+                <h5 class="fw-bold text-dark mt-2 mb-3"><i class="bi bi-crop me-2 text-primary"></i>Quick Crop &amp; Trim</h5>
+                <p class="small text-muted mb-3">
+                  Focused single-video workspace for rapid edits: draw a box to keep an area, blur or solid-color redact sensitive regions, and cut or extract multiple timeline ranges without setting up a full project.
+                </p>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="badge bg-light text-dark border">Keep / Redact Crop</span>
+                  <span class="badge bg-light text-dark border">Blur &amp; Color Mask</span>
+                  <span class="badge bg-light text-dark border">Multi-Region Trim</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 d-flex">
+              <div class="workspace-card w-100 h-100">
+                <div class="ws-badge">Workspace 03 &bull; On-Demand AI</div>
+                <h5 class="fw-bold text-dark mt-2 mb-3"><i class="bi bi-soundwave me-2 text-success"></i>Audio &amp; AI Studio</h5>
+                <p class="small text-muted mb-3">
+                  Three-tab local audio pipeline: extract MP3/WAV/M4A via FFmpeg WASM, transcribe speech in 20+ languages with Whisper Tiny/Base/Small, and synthesize 28 Kokoro English or 10 Meta MMS VITS multilingual voices &mdash; even synced to <code>.SRT</code>/<code>.VTT</code> cue timestamps.
+                </p>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="badge bg-light text-dark border">Whisper Tiny/Base/Small</span>
+                  <span class="badge bg-light text-dark border">Kokoro-82M</span>
+                  <span class="badge bg-light text-dark border">Meta MMS VITS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client-Side Processing Pipeline -->
+        <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
+          <div class="text-center mb-4">
+            <h3 class="mb-2">End-to-End Local Processing Flow</h3>
+            <p class="text-muted">Every decode, inference pass, and render executes inside browser memory and workers.</p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
+                <div class="step-num">Stage 01</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-folder2-open me-1 text-primary"></i> Local Inspect</h6>
+                <p class="small text-muted mb-0">Probes video, image, and audio metadata locally via <code>mediaUtils.js</code> without uploading a byte.</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
+                <div class="step-num">Stage 02</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-layers me-1 text-info"></i> Timeline &amp; Rec</h6>
+                <p class="small text-muted mb-0">Arranges clips across Video/Audio pads, records synced mic voiceovers, and captures undo snapshots.</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
+                <div class="step-num">Stage 03</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-chat-square-text me-1 text-success"></i> Whisper AI</h6>
+                <p class="small text-muted mb-0">Decodes 16kHz mono PCM and transcribes in 28s windows with live partial updates in <code>aiWorker.js</code>.</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
+                <div class="step-num">Stage 04</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-volume-up-fill me-1 text-warning"></i> Neural Voice</h6>
+                <p class="small text-muted mb-0">Synthesizes Kokoro or Meta MMS speech per sentence or timed <code>.SRT</code>/<code>.VTT</code> cue offsets.</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
+              <div class="pipeline-step-card w-100 h-100">
+                <div class="step-num">Stage 05</div>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-film me-1 text-danger"></i> WASM Render</h6>
+                <p class="small text-muted mb-0">Compiles FFmpeg filtergraphs (crop, blur, speed, fades, mix) into CRF 18&ndash;28 MP4 or MP3/WAV.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Engineering Challenges & Solutions -->
+        <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
+          <h3 class="mb-4">Key Engineering Challenges &amp; Solutions</h3>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="feature-item h-100">
+                <div class="feature-icon"><i class="bi bi-cpu-fill"></i></div>
+                <div class="feature-text">
+                  <strong>Lazy On-Demand AI Models &amp; Memory Safety</strong>
+                  Quantized ONNX Whisper (<code>q8</code>, 39&ndash;237 MB), Kokoro-82M (~88 MB), and Meta MMS VITS (~37 MB) models load only when requested in <code>aiWorker.js</code> and persist in browser <code>CacheStorage</code>. Long recordings are sliced into 28-second sliding windows with live <code>partial-transcript</code> streaming to avoid WASM out-of-memory crashes.
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-item h-100">
+                <div class="feature-icon"><i class="bi bi-mic-fill"></i></div>
+                <div class="feature-text">
+                  <strong>Synced Voiceover &amp; Cross-Codec Audio Decode</strong>
+                  <code>MediaRecorder</code> voiceover capture syncs directly to timeline Play/Pause/Restart and supports a <em>Pause Video Only</em> freeze-frame hold. For AI transcription, <code>OfflineAudioContext</code> resamples to 16 kHz mono and automatically falls back to FFmpeg WASM float32 PCM decoding for unsupported browser codecs.
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-item h-100">
+                <div class="feature-icon"><i class="bi bi-clock-history"></i></div>
+                <div class="feature-text">
+                  <strong>Timed Subtitle Dubbing Without Cue Collisions</strong>
+                  To turn edited transcripts or <code>.SRT</code>/<code>.VTT</code> files into natural dubbing tracks, <code>splitSpeechUnits</code> breaks prose at multilingual punctuation boundaries while <code>stitchTimedSegments</code> aligns each synthesized audio buffer to its cue timestamp with automatic collision guards.
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="feature-item h-100">
+                <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="feature-text">
+                  <strong>Clean FFmpeg Cancellation &amp; Keyboard UX</strong>
+                  Long client-side exports track a monotonic <code>jobEpoch</code> and terminate/reset the WASM instance on cancel (<code>cancelFFmpeg()</code>), paired with Undo/Redo (<code>Ctrl/Cmd+Z</code>), Copy/Paste clips, clip locking, and a non-overlapping properties drawer.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Stack & Quick Start -->
+        <div class="row g-4 mb-5">
+          <div class="col-lg-6">
+            <div class="glass-card p-4 h-100" data-aos="fade-up">
+              <h3 class="mb-3"><i class="bi bi-code-slash text-primary me-2"></i>Technology Stack</h3>
+              <div class="d-flex flex-wrap gap-2 mt-3 mb-4">
+                <span class="badge bg-light text-dark border p-2">FFmpeg.wasm (@ffmpeg/ffmpeg)</span>
+                <span class="badge bg-light text-dark border p-2">@huggingface/transformers</span>
+                <span class="badge bg-light text-dark border p-2">kokoro-js</span>
+                <span class="badge bg-light text-dark border p-2">Whisper ONNX (q8)</span>
+                <span class="badge bg-light text-dark border p-2">Meta MMS VITS</span>
+                <span class="badge bg-light text-dark border p-2">Web Audio API</span>
+                <span class="badge bg-light text-dark border p-2">MediaRecorder API</span>
+                <span class="badge bg-light text-dark border p-2">ES Module Web Workers</span>
+                <span class="badge bg-light text-dark border p-2">Vite</span>
+              </div>
+              <p class="text-muted small mb-0">
+                Built as a zero-backend static web application with COOP/COEP headers configured in Vite for multi-threaded WASM execution and deployed to GitHub Pages.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="glass-card p-4 h-100" data-aos="fade-up">
+              <h3 class="mb-3"><i class="bi bi-terminal text-primary me-2"></i>Run Locally</h3>
+              <div class="code-block-styled">
+                <pre class="mb-0"><code># Clone and install dependencies
+git clone https://github.com/bibinantony1998/video-editor.git
+cd video-editor
+npm install
+
+# Start Vite dev server (COOP/COEP headers enabled)
+npm run dev
+
+# Build production bundle
+npm run build</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="glass-card p-4 p-md-5 text-center" data-aos="fade-up">
+          <h3 class="mb-3">Try Video Edit Pro v3.0 in Your Browser</h3>
+          <p class="text-muted mx-auto mb-4" style="max-width: 650px;">
+            Launch the live offline editor on GitHub Pages &mdash; no sign-up, no file uploads, and no watermarks &mdash; or explore the full client-side source code.
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="https://bibinantony1998.github.io/video-editor/" target="_blank"
+              class="btn btn-primary btn-lg rounded-pill px-4">
+              <i class="bi bi-display me-2"></i> Launch Live App
+            </a>
+            <a href="https://github.com/bibinantony1998/video-editor" target="_blank"
+              class="btn btn-outline-dark btn-lg rounded-pill px-4">
+              <i class="bi bi-github me-2"></i> GitHub Repository
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="copyright-box">
+            <p class="copyright">&copy; Copyright <strong>Bibin Antony</strong>. All Rights Reserved</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/typed.js/typed.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
