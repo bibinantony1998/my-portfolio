@@ -356,7 +356,7 @@
                 <ul class="list-unstyled mb-0 d-flex flex-column gap-2 text-secondary small" style="line-height: 1.5;">
                   <li class="d-flex align-items-start gap-2">
                     <i class="bi bi-check-circle-fill text-success mt-1"></i>
-                    <div><strong>Native macOS App (.dmg):</strong> SwiftUI Studio with Create, Queue, and Settings &amp; GitHub Auto-Updater tabs.</div>
+                    <div><strong>Native macOS App (.dmg):</strong> SwiftUI Studio with 6-step tracking, mandatory topic validation, continuous Auto-Pilot Loop (auto-pauses on quota limits), Queue, and Settings &amp; GitHub Auto-Updater.</div>
                   </li>
                   <li class="d-flex align-items-start gap-2">
                     <i class="bi bi-check-circle-fill text-success mt-1"></i>
@@ -388,7 +388,7 @@
               <div class="pipeline-step-card w-100 h-100">
                 <div class="step-num">Stage 01</div>
                 <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-compass me-1 text-primary"></i> Topic &amp; Queue</h6>
-                <p class="small text-muted mb-0">Uses custom prompt or <code>topics.txt</code> queue; falls back to safe trending wildcards without repeats.</p>
+                <p class="small text-muted mb-0">Validates custom prompts or pulls from <code>topics.txt</code>; shuffles trending wildcards while skipping repeats in <code>history.json</code>.</p>
               </div>
             </div>
             <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
@@ -415,8 +415,8 @@
             <div class="col-12 col-sm-6 col-lg-2-4 d-flex">
               <div class="pipeline-step-card w-100 h-100">
                 <div class="step-num">Stage 05</div>
-                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-youtube me-1 text-danger"></i> Safe Upload</h6>
-                <p class="small text-muted mb-0">Copies title-named MP4 to Desktop and uploads via YouTube OAuth (private for first 20 runs).</p>
+                <h6 class="fw-bold text-dark mt-2 mb-2"><i class="bi bi-youtube me-1 text-danger"></i> Public / Private Upload</h6>
+                <p class="small text-muted mb-0">Copies title-named MP4 to Desktop and uploads via YouTube OAuth with a <code>Public</code> / <code>Private</code> switch (and optional 20-run guard).</p>
               </div>
             </div>
           </div>
@@ -430,8 +430,8 @@
               <div class="feature-item h-100">
                 <div class="feature-icon"><i class="bi bi-window-desktop"></i></div>
                 <div class="feature-text">
-                  <strong>Native SwiftUI macOS App &amp; In-App Updater</strong>
-                  Compiled universal/Apple Silicon <code>.app</code> packaged inside <code>ShortsCreator.dmg</code> with live step tracking, queue editor, masked API key storage, OAuth sign-in, and one-click GitHub Release updates.
+                  <strong>Native SwiftUI App, Auto-Pilot Loop &amp; Updater</strong>
+                  Compiled universal/Apple Silicon <code>.app</code> inside <code>ShortsCreator.dmg</code> with a 6-step live tracker, continuous Wildcard Auto-Pilot loop (auto-pauses on quota limits and restarts on reset), queue editor, OAuth sign-in, and one-click GitHub Release updates.
                 </div>
               </div>
             </div>
@@ -439,8 +439,8 @@
               <div class="feature-item h-100">
                 <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
                 <div class="feature-text">
-                  <strong>Safety, Lock &amp; Quota Guardrails</strong>
-                  Non-overlapping <code>fcntl</code> lock, 20-run private upload guard, synthetic content disclosure, safety keyword blocking, and daily LLM/YouTube quota limits.
+                  <strong>Safety, Privacy Switch &amp; Quota Guardrails</strong>
+                  Non-overlapping <code>fcntl</code> lock, <code>Public</code>/<code>Private</code> upload toggle (with optional 20-run private guard), synthetic content disclosure, repeat/similarity filtering, safety keyword blocking, and daily LLM/YouTube quota limits.
                 </div>
               </div>
             </div>
@@ -476,9 +476,11 @@
                 <pre class="mb-0"><code># Create a Short on any topic (saves "&lt;Title&gt;.mp4" to Desktop)
 ./short "How UPI transformed digital payments in India"
 
-# Queue topics or run a trending wildcard
-./short add "ISRO Chandrayaan-3 mission"
-./short
+# Upload to YouTube (supports Public / Private / Unlisted)
+./short upload "How container shipping reshaped global trade"
+
+# Continuous Auto-Pilot loop (auto-pauses &amp; resumes on quota limits)
+./short loop
 
 # Rebuild native macOS .dmg locally
 ./scripts/build_dmg.sh</code></pre>
