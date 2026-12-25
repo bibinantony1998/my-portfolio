@@ -412,7 +412,7 @@
                   </li>
                   <li class="d-flex align-items-start gap-2">
                     <i class="bi bi-check-circle-fill text-info mt-1"></i>
-                    <div><strong>Cross-Platform Desktop App:</strong> Packaged with Electron for <strong>macOS</strong> (<code>arm64</code>/<code>x64</code>), <strong>Windows</strong> (<code>x64</code>), and <strong>Linux</strong> (<code>x64</code>) via automated GitHub Actions releases &amp; Homebrew Cask.</div>
+                    <div><strong>Cross-Platform Desktop App:</strong> Packaged with Electron for <strong>macOS</strong> (<code>arm64</code>/<code>x64</code>), <strong>Windows</strong> (<code>x64</code>), and <strong>Linux</strong> (<code>x64</code>) via automated GitHub Actions releases.</div>
                   </li>
                 </ul>
               </div>
@@ -567,54 +567,133 @@
 
         <!-- Cross-Platform Desktop Distribution -->
         <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-              <div class="ws-badge mb-2">Desktop Packaging &bull; macOS &bull; Windows &bull; Linux</div>
-              <h3 class="mb-3"><i class="bi bi-laptop text-primary me-2"></i>Download as a Native Desktop App</h3>
-              <p class="text-secondary" style="line-height: 1.6;">
-                The exact same Vite bundle is packaged into free, unsigned <strong>Electron</strong> desktop installers with zero code duplication. A custom privileged <code>app://video-editor/</code> protocol attaches <code>COOP</code> / <code>COEP</code> / <code>CORP</code> headers locally so FFmpeg WASM (<code>SharedArrayBuffer</code>), module workers, and persistent <code>CacheStorage</code> for Whisper &amp; Kokoro models work seamlessly across restarts &mdash; without opening a local port.
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+            <div>
+              <div class="ws-badge mb-2">Desktop App &bull; v1.0.0 &bull; macOS &bull; Windows &bull; Linux</div>
+              <h3 class="mb-2"><i class="bi bi-laptop text-primary me-2"></i>Download &amp; Install Desktop App</h3>
+              <p class="text-secondary mb-0" style="max-width: 720px; line-height: 1.6;">
+                The exact same Vite bundle is packaged into free, unsigned <strong>Electron</strong> installers with a custom privileged <code>app://video-editor/</code> protocol serving <code>COOP</code> / <code>COEP</code> / <code>CORP</code> headers locally &mdash; keeping FFmpeg WASM and cached Whisper/Kokoro AI models working offline across launches.
               </p>
-              <div class="d-flex flex-wrap gap-2 mb-3">
-                <a href="https://github.com/bibinantony1998/video-editor/releases/latest" target="_blank"
-                  class="btn btn-primary rounded-pill px-4">
-                  <i class="bi bi-download me-2"></i>Download Latest Release
-                </a>
-                <a href="https://github.com/bibinantony1998/video-editor/releases" target="_blank"
-                  class="btn btn-outline-dark rounded-pill px-3">
-                  <i class="bi bi-box-seam me-1"></i>All Platforms
-                </a>
-              </div>
-              <div class="code-block-styled">
-                <pre class="mb-0"><code># macOS via Homebrew (personal tap)
-brew tap bibinantony1998/tap
-brew install --cask video-edit-pro</code></pre>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="https://github.com/bibinantony1998/video-editor/releases/download/v1.0.0/SHA256SUMS.txt" target="_blank"
+                class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                <i class="bi bi-shield-check me-1"></i>SHA256 Checksums
+              </a>
+              <a href="https://github.com/bibinantony1998/video-editor/releases/latest" target="_blank"
+                class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                <i class="bi bi-box-seam me-1"></i>All Releases
+              </a>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <!-- macOS -->
+            <div class="col-lg-4 d-flex">
+              <div class="w-100 p-4 rounded-4 border bg-white d-flex flex-column gap-3 shadow-sm">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="rounded-3 bg-dark text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                    <i class="bi bi-apple fs-5"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-0 text-dark">macOS</h5>
+                    <div class="small text-muted">Apple Silicon &amp; Intel &bull; .dmg</div>
+                  </div>
+                </div>
+                <div class="d-grid gap-2">
+                  <a href="https://github.com/bibinantony1998/video-editor/releases/download/v1.0.0/Video-Edit-Pro-1.0.0-mac-arm64.dmg"
+                    class="btn btn-primary rounded-pill btn-sm d-flex justify-content-between align-items-center px-3">
+                    <span><i class="bi bi-download me-2"></i>Apple Silicon</span>
+                    <span class="opacity-75">132 MB</span>
+                  </a>
+                  <a href="https://github.com/bibinantony1998/video-editor/releases/download/v1.0.0/Video-Edit-Pro-1.0.0-mac-x64.dmg"
+                    class="btn btn-outline-dark rounded-pill btn-sm d-flex justify-content-between align-items-center px-3">
+                    <span><i class="bi bi-download me-2"></i>Intel Mac</span>
+                    <span class="opacity-75">136 MB</span>
+                  </a>
+                </div>
+                <ol class="small text-secondary ps-3 mb-0 d-flex flex-column gap-1" style="line-height: 1.5;">
+                  <li>Open the <code>.dmg</code> and drag <strong>Video Edit Pro</strong> into <strong>Applications</strong>.</li>
+                  <li>If Gatekeeper blocks first launch, right-click &rarr; <strong>Open</strong>, or run:</li>
+                </ol>
+                <div class="mt-auto p-2 rounded-3 bg-light border small font-monospace text-dark" style="font-size: 0.72rem; overflow-x: auto; white-space: nowrap;">
+                  xattr -cr "/Applications/Video Edit Pro.app"
+                </div>
               </div>
             </div>
-            <div class="col-lg-5">
-              <div class="d-flex flex-column gap-3">
-                <div class="p-3 rounded-3 border bg-light">
-                  <div class="d-flex align-items-center justify-content-between mb-1">
-                    <strong class="text-dark"><i class="bi bi-apple me-2"></i>macOS (Apple Silicon &amp; Intel)</strong>
-                    <span class="badge bg-white text-dark border">.dmg / .zip</span>
+
+            <!-- Windows -->
+            <div class="col-lg-4 d-flex">
+              <div class="w-100 p-4 rounded-4 border bg-white d-flex flex-column gap-3 shadow-sm">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="rounded-3 bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                    <i class="bi bi-windows fs-5"></i>
                   </div>
-                  <p class="small text-muted mb-0">Unsigned build &mdash; if Gatekeeper blocks first launch, run <code>xattr -cr "/Applications/Video Edit Pro.app"</code> or right-click &rarr; Open.</p>
+                  <div>
+                    <h5 class="fw-bold mb-0 text-dark">Windows</h5>
+                    <div class="small text-muted">64-bit &bull; Installer / Portable</div>
+                  </div>
                 </div>
-                <div class="p-3 rounded-3 border bg-light">
-                  <div class="d-flex align-items-center justify-content-between mb-1">
-                    <strong class="text-dark"><i class="bi bi-windows me-2 text-primary"></i>Windows (x64)</strong>
-                    <span class="badge bg-white text-dark border">NSIS &amp; Portable .exe</span>
-                  </div>
-                  <p class="small text-muted mb-0">Unsigned installer &mdash; on SmartScreen, choose <strong>More info &rarr; Run anyway</strong>.</p>
+                <div class="d-grid gap-2">
+                  <a href="https://github.com/bibinantony1998/video-editor/releases/download/v1.0.0/Video-Edit-Pro-1.0.0-win-x64.exe"
+                    class="btn btn-primary rounded-pill btn-sm d-flex justify-content-between align-items-center px-3">
+                    <span><i class="bi bi-download me-2"></i>Windows x64 (.exe)</span>
+                    <span class="opacity-75">116 MB</span>
+                  </a>
                 </div>
-                <div class="p-3 rounded-3 border bg-light">
-                  <div class="d-flex align-items-center justify-content-between mb-1">
-                    <strong class="text-dark"><i class="bi bi-terminal-fill me-2 text-success"></i>Linux (x64)</strong>
-                    <span class="badge bg-white text-dark border">.AppImage / .deb</span>
+                <ol class="small text-secondary ps-3 mb-0 d-flex flex-column gap-1" style="line-height: 1.5;">
+                  <li>Run the downloaded <code>.exe</code> installer (no admin setup needed for portable).</li>
+                  <li>On Windows SmartScreen, click <strong>More info &rarr; Run anyway</strong>.</li>
+                  <li>Launch anytime from the Start Menu or Desktop shortcut.</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Linux -->
+            <div class="col-lg-4 d-flex">
+              <div class="w-100 p-4 rounded-4 border bg-white d-flex flex-column gap-3 shadow-sm">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="rounded-3 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                    <i class="bi bi-terminal-fill fs-5"></i>
                   </div>
-                  <p class="small text-muted mb-0">Run <code>chmod +x *.AppImage</code> or install on Ubuntu/Debian via <code>sudo apt install ./Video-Edit-Pro-*.deb</code>.</p>
+                  <div>
+                    <h5 class="fw-bold mb-0 text-dark">Linux</h5>
+                    <div class="small text-muted">x86_64 &bull; AppImage / .deb</div>
+                  </div>
+                </div>
+                <div class="d-grid gap-2">
+                  <a href="https://github.com/bibinantony1998/video-editor/releases/download/v1.0.0/Video-Edit-Pro-1.0.0-linux-x86_64.AppImage"
+                    class="btn btn-primary rounded-pill btn-sm d-flex justify-content-between align-items-center px-3">
+                    <span><i class="bi bi-download me-2"></i>AppImage</span>
+                    <span class="opacity-75">137 MB</span>
+                  </a>
+                  <a href="https://github.com/bibinantony1998/video-editor/releases/download/v1.0.0/Video-Edit-Pro-1.0.0-linux-amd64.deb"
+                    class="btn btn-outline-dark rounded-pill btn-sm d-flex justify-content-between align-items-center px-3">
+                    <span><i class="bi bi-download me-2"></i>Debian / Ubuntu (.deb)</span>
+                    <span class="opacity-75">110 MB</span>
+                  </a>
+                </div>
+                <ol class="small text-secondary ps-3 mb-0 d-flex flex-column gap-1" style="line-height: 1.5;">
+                  <li><strong>AppImage:</strong> make executable and run on any distro.</li>
+                  <li><strong>.deb:</strong> install via <code>apt</code> to add a desktop menu entry.</li>
+                </ol>
+                <div class="mt-auto d-flex flex-column gap-1">
+                  <div class="p-2 rounded-3 bg-light border small font-monospace text-dark" style="font-size: 0.7rem; overflow-x: auto; white-space: nowrap;">
+                    chmod +x Video-Edit-Pro-*.AppImage
+                  </div>
+                  <div class="p-2 rounded-3 bg-light border small font-monospace text-dark" style="font-size: 0.7rem; overflow-x: auto; white-space: nowrap;">
+                    sudo apt install ./Video-Edit-Pro-*.deb
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3 gap-md-4 border-top mt-4 pt-3 small text-muted">
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>100% Local Processing</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>No Account or Watermarks</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Persistent Offline AI Cache</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Automated via GitHub Actions</span>
           </div>
         </div>
 
@@ -636,7 +715,6 @@ brew install --cask video-edit-pro</code></pre>
                 <span class="badge bg-light text-dark border p-2">Electron</span>
                 <span class="badge bg-light text-dark border p-2">electron-builder</span>
                 <span class="badge bg-light text-dark border p-2">GitHub Actions</span>
-                <span class="badge bg-light text-dark border p-2">Homebrew Cask</span>
               </div>
               <p class="text-muted small mb-0">
                 Built as a zero-backend static web application with COOP/COEP headers for multi-threaded WASM execution, deployed to GitHub Pages, and auto-packaged into macOS, Windows, and Linux desktop installers via native GitHub Actions runners.
