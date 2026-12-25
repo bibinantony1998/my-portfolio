@@ -410,6 +410,10 @@
                     <i class="bi bi-check-circle-fill text-info mt-1"></i>
                     <div><strong>Offline Neural Voice &amp; Dubbing:</strong> Convert scripts or timed <code>.SRT</code>/<code>.VTT</code> cues into Kokoro or Meta MMS VITS speech and send straight to Timeline Studio.</div>
                   </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-info mt-1"></i>
+                    <div><strong>Cross-Platform Desktop App:</strong> Packaged with Electron for <strong>macOS</strong> (<code>arm64</code>/<code>x64</code>), <strong>Windows</strong> (<code>x64</code>), and <strong>Linux</strong> (<code>x64</code>) via automated GitHub Actions releases &amp; Homebrew Cask.</div>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -561,6 +565,59 @@
           </div>
         </div>
 
+        <!-- Cross-Platform Desktop Distribution -->
+        <div class="glass-card p-4 p-md-5 mb-5" data-aos="fade-up">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <div class="ws-badge mb-2">Desktop Packaging &bull; macOS &bull; Windows &bull; Linux</div>
+              <h3 class="mb-3"><i class="bi bi-laptop text-primary me-2"></i>Download as a Native Desktop App</h3>
+              <p class="text-secondary" style="line-height: 1.6;">
+                The exact same Vite bundle is packaged into free, unsigned <strong>Electron</strong> desktop installers with zero code duplication. A custom privileged <code>app://video-editor/</code> protocol attaches <code>COOP</code> / <code>COEP</code> / <code>CORP</code> headers locally so FFmpeg WASM (<code>SharedArrayBuffer</code>), module workers, and persistent <code>CacheStorage</code> for Whisper &amp; Kokoro models work seamlessly across restarts &mdash; without opening a local port.
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <a href="https://github.com/bibinantony1998/video-editor/releases/latest" target="_blank"
+                  class="btn btn-primary rounded-pill px-4">
+                  <i class="bi bi-download me-2"></i>Download Latest Release
+                </a>
+                <a href="https://github.com/bibinantony1998/video-editor/releases" target="_blank"
+                  class="btn btn-outline-dark rounded-pill px-3">
+                  <i class="bi bi-box-seam me-1"></i>All Platforms
+                </a>
+              </div>
+              <div class="code-block-styled">
+                <pre class="mb-0"><code># macOS via Homebrew (personal tap)
+brew tap bibinantony1998/tap
+brew install --cask video-edit-pro</code></pre>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="d-flex flex-column gap-3">
+                <div class="p-3 rounded-3 border bg-light">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <strong class="text-dark"><i class="bi bi-apple me-2"></i>macOS (Apple Silicon &amp; Intel)</strong>
+                    <span class="badge bg-white text-dark border">.dmg / .zip</span>
+                  </div>
+                  <p class="small text-muted mb-0">Unsigned build &mdash; if Gatekeeper blocks first launch, run <code>xattr -cr "/Applications/Video Edit Pro.app"</code> or right-click &rarr; Open.</p>
+                </div>
+                <div class="p-3 rounded-3 border bg-light">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <strong class="text-dark"><i class="bi bi-windows me-2 text-primary"></i>Windows (x64)</strong>
+                    <span class="badge bg-white text-dark border">NSIS &amp; Portable .exe</span>
+                  </div>
+                  <p class="small text-muted mb-0">Unsigned installer &mdash; on SmartScreen, choose <strong>More info &rarr; Run anyway</strong>.</p>
+                </div>
+                <div class="p-3 rounded-3 border bg-light">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <strong class="text-dark"><i class="bi bi-terminal-fill me-2 text-success"></i>Linux (x64)</strong>
+                    <span class="badge bg-white text-dark border">.AppImage / .deb</span>
+                  </div>
+                  <p class="small text-muted mb-0">Run <code>chmod +x *.AppImage</code> or install on Ubuntu/Debian via <code>sudo apt install ./Video-Edit-Pro-*.deb</code>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Tech Stack & Quick Start -->
         <div class="row g-4 mb-5">
           <div class="col-lg-6">
@@ -576,9 +633,13 @@
                 <span class="badge bg-light text-dark border p-2">MediaRecorder API</span>
                 <span class="badge bg-light text-dark border p-2">ES Module Web Workers</span>
                 <span class="badge bg-light text-dark border p-2">Vite</span>
+                <span class="badge bg-light text-dark border p-2">Electron</span>
+                <span class="badge bg-light text-dark border p-2">electron-builder</span>
+                <span class="badge bg-light text-dark border p-2">GitHub Actions</span>
+                <span class="badge bg-light text-dark border p-2">Homebrew Cask</span>
               </div>
               <p class="text-muted small mb-0">
-                Built as a zero-backend static web application with COOP/COEP headers configured in Vite for multi-threaded WASM execution and deployed to GitHub Pages.
+                Built as a zero-backend static web application with COOP/COEP headers for multi-threaded WASM execution, deployed to GitHub Pages, and auto-packaged into macOS, Windows, and Linux desktop installers via native GitHub Actions runners.
               </p>
             </div>
           </div>
@@ -595,7 +656,10 @@ npm install
 # Start Vite dev server (COOP/COEP headers enabled)
 npm run dev
 
-# Build production bundle
+# Build and launch Electron desktop app locally
+npm run desktop:dev
+
+# Build production web bundle
 npm run build</code></pre>
               </div>
             </div>
@@ -604,14 +668,18 @@ npm run build</code></pre>
 
         <!-- CTA -->
         <div class="glass-card p-4 p-md-5 text-center" data-aos="fade-up">
-          <h3 class="mb-3">Try Video Edit Pro v3.0 in Your Browser</h3>
+          <h3 class="mb-3">Try Video Edit Pro in Your Browser or Desktop</h3>
           <p class="text-muted mx-auto mb-4" style="max-width: 650px;">
-            Launch the live offline editor on GitHub Pages &mdash; no sign-up, no file uploads, and no watermarks &mdash; or explore the full client-side source code.
+            Launch the live offline editor on GitHub Pages or download the native desktop installer for macOS, Windows, and Linux &mdash; no sign-up, no file uploads, and no watermarks.
           </p>
           <div class="d-flex justify-content-center gap-3 flex-wrap">
             <a href="https://bibinantony1998.github.io/video-editor/" target="_blank"
               class="btn btn-primary btn-lg rounded-pill px-4">
               <i class="bi bi-display me-2"></i> Launch Live App
+            </a>
+            <a href="https://github.com/bibinantony1998/video-editor/releases/latest" target="_blank"
+              class="btn btn-outline-primary btn-lg rounded-pill px-4">
+              <i class="bi bi-download me-2"></i> Download Desktop
             </a>
             <a href="https://github.com/bibinantony1998/video-editor" target="_blank"
               class="btn btn-outline-dark btn-lg rounded-pill px-4">
