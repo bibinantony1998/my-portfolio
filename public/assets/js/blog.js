@@ -52,6 +52,25 @@ const fetchWithTimeout = async (resource, options = {}) => {
     return response;
 };
 
+const stripHtmlToSummary = (html = '') => {
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+    const plainText = (tempDiv.textContent || tempDiv.innerText || '').replace(/\s+/g, ' ').trim();
+    return plainText.length > 100 ? plainText.substring(0, 100) + '...' : plainText;
+};
+
+const decodeHtmlEntities = (text = '') => {
+    const temp = document.createElement('textarea');
+    temp.innerHTML = text;
+    return temp.value;
+};
+
+const escapeHtml = (str = '') => String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
 const fetchMediumBlogs = async () => {
     try {
         console.log('Fetching Medium blogs...');
@@ -63,22 +82,14 @@ const fetchMediumBlogs = async () => {
             return [];
         }
 
-        return data.items.map(post => {
-            // Extract text from description (which often contains HTML in RSS)
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = post.description || post.content;
-            const plainText = tempDiv.textContent || tempDiv.innerText || '';
-            const shortDesc = plainText.substring(0, 100) + '...';
-
-            return {
-                title: post.title,
-                link: post.link,
-                thumbnail: post.thumbnail,
-                date: post.pubDate,
-                source: 'Medium',
-                description: shortDesc
-            };
-        });
+        return data.items.map(post => ({
+            title: decodeHtmlEntities(post.title),
+            link: post.link,
+            thumbnail: post.thumbnail,
+            date: post.pubDate,
+            source: 'Medium',
+            description: stripHtmlToSummary(post.description || post.content)
+        }));
     } catch (error) {
         console.error('Error fetching Medium blogs:', error);
         return [];
@@ -119,8 +130,8 @@ const renderBlogSlide = (post) => {
               <span class="badge ${post.source === 'Medium' ? 'bg-black' : 'bg-white text-dark border'} rounded-pill">${post.source}</span>
               <small class="text-muted">${new Date(post.date).toLocaleDateString()}</small>
             </div>
-            <h4 class="card-title text-truncate-2" style="font-size: 1.1rem;">${post.title}</h4>
-            <p class="card-text text-muted small flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${post.description}</p>
+            <h4 class="card-title text-truncate-2" style="font-size: 1.1rem;">${escapeHtml(post.title)}</h4>
+            <p class="card-text text-muted small flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${escapeHtml(post.description)}</p>
           </div>
         </div>
       </a>
@@ -180,6 +191,9 @@ const initBlogs = async () => {
                 else if (topic['Medium']) finalPosts.push(topic['Medium']);
             }
         });
+
+        // Sort newest-first across both Medium and Dev.to
+        finalPosts.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
 
         // Build Swiper Structure
         const swiperHTML = `
