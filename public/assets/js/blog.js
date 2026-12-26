@@ -74,7 +74,7 @@ const escapeHtml = (str = '') => String(str)
 const fetchMediumBlogs = async () => {
     try {
         console.log('Fetching Medium blogs...');
-        const response = await fetchWithTimeout(BLOG_CONFIG.mediumRSS);
+        const response = await fetchWithTimeout(BLOG_CONFIG.mediumRSS, { cache: 'no-store' });
         const data = await response.json();
 
         if (!data.items) {
@@ -99,7 +99,12 @@ const fetchMediumBlogs = async () => {
 const fetchDevToBlogs = async () => {
     try {
         console.log('Fetching Dev.to blogs...');
-        const response = await fetchWithTimeout(BLOG_CONFIG.devToAPI);
+        const perPage = BLOG_CONFIG.maxPosts + (Math.floor(Date.now() / 300000) % 20);
+        const url = `${BLOG_CONFIG.devToAPI}&per_page=${perPage}`;
+        const response = await fetchWithTimeout(url, {
+            cache: 'no-store',
+            headers: { Accept: 'application/vnd.forem.api-v1+json' }
+        });
 
         if (!response.ok) {
             throw new Error(`Dev.to API error: ${response.status}`);
